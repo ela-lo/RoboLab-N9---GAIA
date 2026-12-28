@@ -445,7 +445,11 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
+  gap: 24px;
+}
+
+.primary-nav {
+  margin-left: auto;
 }
 
 .brand {
@@ -460,11 +464,18 @@ code {
   white-space: nowrap;
 }
 
-.brand-logo {
+.brand-logo,
+.school-logo {
+  width: 48px;
   height: 48px;
-  width: auto;
   display: block;
   object-fit: contain;
+  flex-shrink: 0;
+}
+
+.school-logo-link {
+  display: inline-flex;
+  align-items: center;
   flex-shrink: 0;
 }
 
@@ -3102,6 +3113,17 @@ code {
 
   .menu-toggle {
     display: flex;
+    margin-left: auto;
+  }
+
+  .header-inner {
+    gap: 14px;
+  }
+
+  .brand-logo,
+  .school-logo {
+    width: 42px;
+    height: 42px;
   }
 
   .primary-nav {
@@ -3179,8 +3201,10 @@ code {
     max-height: 200px;
   }
 
-  .brand-logo {
-    height: 40px;
+  .brand-logo,
+  .school-logo {
+    width: 38px;
+    height: 38px;
   }
 
   .facts-strip,
