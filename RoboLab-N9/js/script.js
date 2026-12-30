@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFilters();
   initMediaModal();
   initCopyButtons();
+  initCircuitNetwork();
 });
 
 /**
@@ -384,4 +385,85 @@ function initCopyButtons() {
       }
     });
   });
+}
+
+/**
+ * დახვეწილი ანიმირებული ელექტრონული სქემის ფონი გვერდით სივრცეებში (SVG + CSS)
+ */
+function initCircuitNetwork() {
+  if (document.querySelector('.circuit-bg-strip')) return;
+
+  const createStrip = (side) => {
+    const strip = document.createElement('div');
+    strip.className = `circuit-bg-strip circuit-bg-strip--${side}`;
+    strip.setAttribute('aria-hidden', 'true');
+
+    strip.innerHTML = `
+      <svg class="circuit-svg" viewBox="0 0 180 900" fill="none" preserveAspectRatio="xMinYMid slice">
+        <defs>
+          <filter id="circuit-glow-${side}" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="2.4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- სტატიკური თხელი სქემის ხაზები -->
+        <g class="circuit-traces">
+          <path d="M18 40 V150 L58 190 V310 L92 344 V460" />
+          <path d="M58 190 H112 L134 212 V285" class="circuit-desktop-only" />
+          <path d="M36 410 V520 L74 558 V685 L108 719 V845" />
+          <path d="M92 344 H142 L158 360 V420" class="circuit-desktop-only" />
+          <path d="M18 650 H52 L74 672" class="circuit-desktop-only" />
+          <path d="M134 510 V605 L108 631" class="circuit-desktop-only" />
+          <path d="M74 80 L118 124 V162" class="circuit-desktop-only" />
+        </g>
+
+        <!-- დროებითი შემაერთებელი ხაზები (სუბტილური ინტერაქცია) -->
+        <g class="circuit-links circuit-desktop-only">
+          <path class="circuit-link circuit-link--1" d="M58 310 H92" />
+          <path class="circuit-link circuit-link--2" d="M74 558 H134" />
+        </g>
+
+        <!-- ნელი ყვითელი სიგნალის იმპულსები -->
+        <g filter="url(#circuit-glow-${side})">
+          <path class="circuit-pulse circuit-pulse--1" pathLength="100" d="M18 40 V150 L58 190 V310 L92 344 V460" />
+          <path class="circuit-pulse circuit-pulse--2" pathLength="100" d="M36 410 V520 L74 558 V685 L108 719 V845" />
+          <path class="circuit-pulse circuit-pulse--3 circuit-desktop-only" pathLength="100" d="M58 190 H112 L134 212 V285" />
+        </g>
+
+        <!-- სქემის საკვანძო წერტილები (Pads) -->
+        <g class="circuit-pads">
+          <circle cx="18" cy="40" r="2.8" />
+          <circle cx="58" cy="190" r="2.8" />
+          <circle cx="92" cy="344" r="3" />
+          <circle cx="92" cy="460" r="2.8" />
+          <circle cx="36" cy="410" r="2.8" />
+          <circle cx="74" cy="558" r="2.8" />
+          <circle cx="108" cy="845" r="2.8" />
+          <circle cx="134" cy="285" r="2.5" class="circuit-desktop-only" />
+          <circle cx="158" cy="420" r="2.5" class="circuit-desktop-only" />
+          <circle cx="18" cy="650" r="2.5" class="circuit-desktop-only" />
+          <circle cx="134" cy="510" r="2.5" class="circuit-desktop-only" />
+          <circle cx="74" cy="80" r="2.5" class="circuit-desktop-only" />
+        </g>
+
+        <!-- ნაზად მოციმციმე ყვითელი კვანძები -->
+        <g class="circuit-nodes" filter="url(#circuit-glow-${side})">
+          <circle class="circuit-node circuit-node--1" cx="58" cy="190" r="3.4" />
+          <circle class="circuit-node circuit-node--2" cx="92" cy="344" r="3.6" />
+          <circle class="circuit-node circuit-node--3" cx="74" cy="558" r="3.4" />
+          <circle class="circuit-node circuit-node--4 circuit-desktop-only" cx="134" cy="285" r="3" />
+          <circle class="circuit-node circuit-node--5 circuit-desktop-only" cx="108" cy="719" r="3.2" />
+        </g>
+      </svg>
+    `;
+
+    return strip;
+  };
+
+  document.body.appendChild(createStrip('left'));
+  document.body.appendChild(createStrip('right'));
 }

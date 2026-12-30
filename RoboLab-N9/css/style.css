@@ -42,7 +42,7 @@
   /* განლაგება და დაშორებები */
   --container-max: 1200px;
   --container-pad: clamp(1.25rem, 4vw, 2.5rem);
-  --section-pad: clamp(4.25rem, 7.5vw, 7rem);
+  --section-pad: clamp(2.5rem, 4.2vw, 3.75rem);
   --header-height: 76px;
 
   /* ფორმები, ჩრდილები, ანიმაცია */
@@ -182,8 +182,8 @@ code {
 }
 
 .section-header {
-  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
-  padding-bottom: 1.5rem;
+  margin-bottom: clamp(1.5rem, 2.5vw, 2rem);
+  padding-bottom: 1rem;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -191,48 +191,43 @@ code {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .section-index {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  margin-bottom: 0.85rem;
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+  padding: 0.24rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   color: var(--color-navy);
+  background-color: var(--color-yellow-soft);
+  border-left: 3px solid var(--color-yellow);
+  border-radius: 3px;
 }
 
 .index-badge {
-  display: inline-grid;
-  place-items: center;
-  min-width: 28px;
-  height: 24px;
-  padding-inline: 0.35rem;
-  font-family: var(--font-latin);
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--color-navy);
-  background-color: var(--color-yellow);
-  border-radius: 2px;
+  display: none;
 }
 
 .section-title {
-  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
   font-weight: 700;
   line-height: 1.28;
   letter-spacing: -0.015em;
-  color: var(--color-navy);
+  color: #17283A;
+  margin: 0;
 }
 
 .section-intro {
-  max-width: 44ch;
-  font-size: 0.96rem;
+  max-width: 52ch;
+  font-size: clamp(0.875rem, 1.1vw, 1rem);
   font-weight: 400;
-  color: var(--color-text-muted);
+  line-height: 1.55;
+  color: #64717A;
 }
 
 .body-text {
@@ -551,7 +546,7 @@ code {
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
-  gap: clamp(0.65rem, 1.25vw, 1.4rem);
+  gap: clamp(1rem, 2.1vw, 2.25rem);
   list-style: none;
 }
 
@@ -754,10 +749,11 @@ code {
 /* --------------------------------------------------------------------------
    5.0 ოთხი საინფორმაციო ბლოკი და კლუბის ინფორმაცია (about.html)
    -------------------------------------------------------------------------- */
-.about-intro-hero .about-intro-title {
-  max-width: 28ch;
-  font-size: clamp(1.55rem, 3vw, 2.35rem);
-  line-height: 1.32;
+.page-header-stacked {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
 }
 
 .about-info-layout {
@@ -867,6 +863,219 @@ code {
   border-bottom-color: var(--color-green);
 }
 
+.location-card--about {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.location-main--full {
+  width: 100%;
+  align-items: flex-start;
+}
+
+.location-map-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.location-map-content iframe {
+  display: block;
+  width: 100%;
+  height: clamp(280px, 42vw, 420px);
+  border-radius: 10px;
+  margin-top: 1rem;
+  border: 1px solid var(--color-border);
+}
+
+/* --------------------------------------------------------------------------
+   16.5 ფილმების გალერეა (films.html)
+   -------------------------------------------------------------------------- */
+.films-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 14% 22%, rgba(242, 194, 0, 0.2), transparent 42%),
+    radial-gradient(circle at 86% 20%, rgba(14, 165, 233, 0.16), transparent 40%),
+    radial-gradient(circle at 72% 88%, rgba(20, 58, 47, 0.1), transparent 38%),
+    var(--color-bg);
+}
+
+.films-section {
+  background:
+    radial-gradient(circle at 6% 10%, rgba(14, 165, 233, 0.08), transparent 32%),
+    radial-gradient(circle at 94% 90%, rgba(242, 194, 0, 0.1), transparent 36%),
+    var(--color-surface);
+}
+
+.films-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.35rem, 2.5vw, 2rem);
+}
+
+.film-card {
+  --film-accent: #0ea5e9;
+  --film-accent-dark: #0369a1;
+  --film-tint: #e0f2fe;
+  --film-glow: rgba(14, 165, 233, 0.22);
+
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  background-color: var(--color-bg);
+  border: 2px solid var(--color-border);
+  border-radius: 20px;
+  box-shadow: 0 10px 26px rgba(15, 30, 46, 0.07);
+  overflow: hidden;
+  transition:
+    transform 280ms var(--ease),
+    border-color 260ms var(--ease),
+    box-shadow 280ms var(--ease);
+}
+
+.film-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--film-accent);
+  box-shadow: 0 20px 42px var(--film-glow), 0 6px 14px rgba(15, 30, 46, 0.08);
+}
+
+.film-card--astro {
+  --film-accent: #38bdf8;
+  --film-accent-dark: #0c4a6e;
+  --film-tint: #e0f2fe;
+  --film-glow: rgba(56, 189, 248, 0.25);
+}
+
+.film-card--bighero {
+  --film-accent: #ef4444;
+  --film-accent-dark: #991b1b;
+  --film-tint: #fee2e2;
+  --film-glow: rgba(239, 68, 68, 0.22);
+}
+
+.film-card--walle {
+  --film-accent: #f2c200;
+  --film-accent-dark: #854d0e;
+  --film-tint: #fef9c3;
+  --film-glow: rgba(242, 194, 0, 0.28);
+}
+
+.film-card--robots {
+  --film-accent: #14b8a6;
+  --film-accent-dark: #115e59;
+  --film-tint: #ccfbf1;
+  --film-glow: rgba(20, 184, 166, 0.24);
+}
+
+.film-card--mitchells {
+  --film-accent: #f97316;
+  --film-accent-dark: #9a3412;
+  --film-tint: #ffedd5;
+  --film-glow: rgba(249, 115, 22, 0.24);
+}
+
+.film-poster {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: var(--film-tint);
+  margin-bottom: 1rem;
+  border: 1px solid rgba(15, 30, 46, 0.06);
+}
+
+.film-poster svg,
+.film-poster img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 420ms var(--ease);
+}
+
+.film-card:hover .film-poster svg,
+.film-card:hover .film-poster img {
+  transform: scale(1.05);
+}
+
+.film-year-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.28rem 0.65rem;
+  font-family: var(--font-latin);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  background-color: rgba(255, 255, 255, 0.92);
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(15, 30, 46, 0.14);
+}
+
+.film-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.55rem;
+  padding: 0 0.2rem 0.2rem;
+}
+
+.film-tag {
+  align-self: flex-start;
+  padding: 0.26rem 0.7rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--film-accent-dark);
+  background-color: var(--film-tint);
+  border-radius: 999px;
+}
+
+.film-card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--color-navy);
+  margin: 0.1rem 0 0.35rem;
+}
+
+.film-watch-btn {
+  margin-top: auto;
+  width: 100%;
+  padding: 0.88rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  background-color: var(--color-yellow);
+  border: 2px solid #e0b100;
+  border-radius: 12px;
+  box-shadow: 0 4px 0 #d4a600, 0 8px 16px rgba(242, 194, 0, 0.22);
+  transition:
+    transform 180ms var(--ease),
+    background-color 180ms var(--ease),
+    box-shadow 180ms var(--ease);
+}
+
+.film-watch-btn:hover {
+  background-color: #ffd014;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #d4a600, 0 12px 22px rgba(242, 194, 0, 0.32);
+}
+
+.film-watch-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #d4a600;
+}
+
+.film-watch-btn .btn-icon {
+  width: 18px;
+  height: 18px;
+  transition: transform 200ms var(--ease);
+}
+
+.film-watch-btn:hover .btn-icon {
+  transform: translateX(3px);
+}
+
 .about-photo-frame {
   margin: 0;
   max-width: 420px;
@@ -968,7 +1177,7 @@ code {
    5.1 კლუბის აქტივობები სექცია (index.html)
    -------------------------------------------------------------------------- */
 .club-activities-section {
-  padding-top: clamp(2.5rem, 4.5vw, 3.75rem);
+  padding-top: clamp(1.75rem, 3vw, 2.5rem);
   background-color: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
 }
@@ -1938,8 +2147,12 @@ code {
 /* შიდა გვერდების ზედა ზოლი */
 .page-hero {
   position: relative;
-  padding-block: clamp(2.75rem, 5.5vw, 4.5rem) clamp(2.25rem, 4.5vw, 3.25rem);
-  background-color: var(--color-bg);
+  padding-block: clamp(1.65rem, 3vw, 2.35rem) clamp(1.4rem, 2.6vw, 2rem);
+  background:
+    radial-gradient(circle at 14% 22%, rgba(242, 194, 0, 0.2), transparent 42%),
+    radial-gradient(circle at 86% 20%, rgba(14, 165, 233, 0.16), transparent 40%),
+    radial-gradient(circle at 72% 88%, rgba(20, 58, 47, 0.1), transparent 38%),
+    var(--color-bg);
   border-bottom: 1px solid var(--color-border);
   overflow: hidden;
 }
@@ -1952,25 +2165,28 @@ code {
   position: relative;
   z-index: 1;
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 2rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
 }
 
 .page-hero-title {
-  font-size: clamp(1.9rem, 3.8vw, 2.9rem);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--color-navy);
-  max-width: 22ch;
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: #17283A;
+  max-width: 34ch;
+  margin: 0;
 }
 
 .page-hero-lead {
-  max-width: 46ch;
-  font-size: 0.98rem;
-  line-height: 1.72;
-  color: var(--color-text-muted);
+  max-width: 60ch;
+  font-size: clamp(0.875rem, 1.15vw, 1rem);
+  font-weight: 400;
+  line-height: 1.55;
+  color: #64717A;
+  margin: 0;
 }
 
 /* მთავარი გვერდის სექციებზე გადასასვლელი ბარათები */
@@ -3305,7 +3521,183 @@ code {
 }
 
 /* --------------------------------------------------------------------------
-   18. რესპონსიული წესები
+   18. ანიმირებული ელექტრონული სქემის ფონი (Side Margin Circuit Network)
+   -------------------------------------------------------------------------- */
+.hero-banner-section,
+.site-footer {
+  position: relative;
+  z-index: 3;
+}
+
+.circuit-bg-strip {
+  position: fixed;
+  top: var(--header-height);
+  bottom: 0;
+  width: clamp(46px, 10.5vw, 175px);
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.92;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 88%, transparent 100%);
+}
+
+.circuit-bg-strip--left {
+  left: 0;
+}
+
+.circuit-bg-strip--right {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.circuit-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.circuit-traces path {
+  stroke: rgba(15, 30, 46, 0.085);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.circuit-pads circle {
+  fill: var(--color-bg);
+  stroke: rgba(20, 58, 47, 0.18);
+  stroke-width: 1.25;
+}
+
+.circuit-links .circuit-link {
+  stroke: rgba(242, 194, 0, 0.55);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+  opacity: 0;
+}
+
+.circuit-link--1 {
+  animation: circuit-link-fade 13s ease-in-out 2s infinite;
+}
+
+.circuit-link--2 {
+  animation: circuit-link-fade 16s ease-in-out 8s infinite;
+}
+
+.circuit-pulse {
+  stroke: var(--color-yellow);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 9 91;
+  stroke-dashoffset: 100;
+  opacity: 0;
+}
+
+.circuit-pulse--1 {
+  animation: circuit-signal 12s linear 0.8s infinite;
+}
+
+.circuit-pulse--2 {
+  animation: circuit-signal 15s linear 5.5s infinite;
+}
+
+.circuit-pulse--3 {
+  animation: circuit-signal 18s linear 9.5s infinite;
+}
+
+.circuit-node {
+  fill: var(--color-yellow);
+  opacity: 0;
+}
+
+.circuit-node--1 {
+  animation: circuit-node-glow 9s ease-in-out 1.5s infinite;
+}
+
+.circuit-node--2 {
+  animation: circuit-node-glow 11s ease-in-out 4.8s infinite;
+}
+
+.circuit-node--3 {
+  animation: circuit-node-glow 10s ease-in-out 7.2s infinite;
+}
+
+.circuit-node--4 {
+  animation: circuit-node-glow 14s ease-in-out 3s infinite;
+}
+
+.circuit-node--5 {
+  animation: circuit-node-glow 12s ease-in-out 9s infinite;
+}
+
+@keyframes circuit-signal {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.9;
+  }
+  42% {
+    opacity: 0.85;
+  }
+  52% {
+    stroke-dashoffset: -12;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: -12;
+    opacity: 0;
+  }
+}
+
+@keyframes circuit-node-glow {
+  0%, 100% {
+    opacity: 0;
+  }
+  20%, 36% {
+    opacity: 0.85;
+  }
+  58% {
+    opacity: 0;
+  }
+}
+
+@keyframes circuit-link-fade {
+  0%, 100% {
+    opacity: 0;
+  }
+  18%, 34% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .circuit-bg-strip {
+    width: 34px;
+    opacity: 0.55;
+  }
+
+  .circuit-desktop-only {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circuit-pulse,
+  .circuit-node,
+  .circuit-link {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   19. რესპონსიული წესები
    -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
   .hero-banner-frame {
@@ -3336,7 +3728,8 @@ code {
   .overview-grid,
   .gallery-full-grid,
   .club-activities-grid,
-  .activity-photos-grid {
+  .activity-photos-grid,
+  .films-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -3487,7 +3880,8 @@ code {
   .club-activities-grid,
   .activity-photos-grid,
   .home-info-grid,
-  .club-info-row {
+  .club-info-row,
+  .films-grid {
     grid-template-columns: 1fr;
   }
 

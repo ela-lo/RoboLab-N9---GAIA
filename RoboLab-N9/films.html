@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ka">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ფილმები — RoboLab N9-ის საგანმანათლებლო და სათავგადასავლო ფილმების კოლექცია.">
+  <title>ფილმები — RoboLab N9</title>
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Georgian:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">გადასვლა მთავარ შინაარსზე</a>
+
+  <!-- ======================== საერთო ჰედერი ======================== -->
+  <header class="site-header" id="site-header">
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="RoboLab N9 — მთავარი გვერდი">
+        <img class="brand-logo" src="images/logo/რობოლაბის ტექნოლოგიური ემბლემა.png" alt="RoboLab N9 ლოგო" width="1254"
+          height="1254" decoding="async">
+        <span class="brand-name">RoboLab <span class="brand-code">N9</span></span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"
+        aria-label="ნავიგაციის გახსნა">
+        <span class="menu-toggle-line" aria-hidden="true"></span>
+        <span class="menu-toggle-line" aria-hidden="true"></span>
+        <span class="menu-toggle-line" aria-hidden="true"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="მთავარი ნავიგაცია">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">მთავარი</a></li>
+          <li><a class="nav-link" href="activities.html">აქტივობები</a></li>
+          <li><a class="nav-link" href="games.html">თამაშები</a></li>
+          <li><a class="nav-link is-active" href="films.html" aria-current="page">ფილმები</a></li>
+          <li><a class="nav-link" href="about.html">ჩვენ შესახებ</a></li>
+        </ul>
+      </nav>
+
+      <a class="school-logo-link" href="https://skola9gori.blogspot.com/" target="_blank" rel="noopener noreferrer"
+        aria-label="გორის N9 საჯარო სკოლის ვებსაიტი">
+        <img class="school-logo" src="images/logo/school-logo.png" alt="გორის N9 საჯარო სკოლის ლოგო" width="500"
+          height="500" decoding="async">
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ======================== გვერდის სათაური ======================== -->
+    <section class="page-hero films-hero" aria-labelledby="page-title">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container page-hero-inner">
+        <div>
+          <h1 class="page-hero-title" id="page-title">საგანმანათლებლო და დოკუმენტური ფილმები</h1>
+        </div>
+        <p class="page-hero-lead">
+          მეცნიერების, ავიაციის, რობოტიკისა და ტექნოლოგიების შესახებ შერჩეული ფილმები და ვიდეო მასალები.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================== ფილმების გალერეა ======================== -->
+    <section class="section section--tinted films-section" aria-labelledby="films-list-title">
+      <div class="container">
+        <div class="section-header page-header-stacked reveal">
+          <div>
+            <h2 class="section-title" id="films-list-title">რეკომენდებული ფილმები რობოტიკასა და ტექნოლოგიებზე</h2>
+          </div>
+          <p class="section-intro">
+            შეარჩიე სასურველი ფილმი და იმოგზაურე რობოტების, კოსმოსისა და გამოგონებების სამყაროში.
+          </p>
+        </div>
+
+        <div class="films-grid">
+          <!-- 1. ასტრო ბიჭუნა -->
+          <article class="film-card film-card--astro reveal">
+            <div class="film-poster">
+              <span class="film-year-badge">2019</span>
+              <img src="images/movies/astro-kid.jpg" alt="ასტრო ბიჭუნა — პოსტერი" loading="lazy" decoding="async">
+            </div>
+            <div class="film-card-body">
+              <span class="film-tag">ანიმაცია • კოსმოსი</span>
+              <h3 class="film-card-title">ასტრო ბიჭუნა</h3>
+              <a class="btn film-watch-btn" href="https://ge.movie/movie/9589/astro-kid-qartulad-2019" target="_blank"
+                rel="noopener noreferrer">
+                ფილმის ნახვა
+                <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M6.5 4.8L15.2 10L6.5 15.2V4.8Z" fill="currentColor" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. დიდი გმირი 6 -->
+          <article class="film-card film-card--bighero reveal">
+            <div class="film-poster">
+              <span class="film-year-badge">2014</span>
+              <img src="images/movies/big-hero-6.jpg" alt="დიდი გმირი 6 — პოსტერი" loading="lazy" decoding="async">
+            </div>
+            <div class="film-card-body">
+              <span class="film-tag">ანიმაცია • რობოტიკა</span>
+              <h3 class="film-card-title">დიდი გმირი 6</h3>
+              <a class="btn film-watch-btn" href="https://ge.movie/movie/6425/big-hero-6-qartulad-2014" target="_blank"
+                rel="noopener noreferrer">
+                ფილმის ნახვა
+                <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M6.5 4.8L15.2 10L6.5 15.2V4.8Z" fill="currentColor" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 3. უოლი -->
+          <article class="film-card film-card--walle reveal">
+            <div class="film-poster">
+              <span class="film-year-badge">2008</span>
+              <img src="images/movies/walle.jpg" alt="უოლი — პოსტერი" loading="lazy" decoding="async">
+            </div>
+            <div class="film-card-body">
+              <span class="film-tag">ანიმაცია • ეკოლოგია</span>
+              <h3 class="film-card-title">უოლი</h3>
+              <a class="btn film-watch-btn" href="https://ge.movie/movie/3231/walle-qartulad-2008" target="_blank"
+                rel="noopener noreferrer">
+                ფილმის ნახვა
+                <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M6.5 4.8L15.2 10L6.5 15.2V4.8Z" fill="currentColor" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 4. რობოტები -->
+          <article class="film-card film-card--robots reveal">
+            <div class="film-poster">
+              <span class="film-year-badge">2005</span>
+              <img src="images/movies/robots.jpg" alt="რობოტები — პოსტერი" loading="lazy" decoding="async">
+            </div>
+            <div class="film-card-body">
+              <span class="film-tag">ანიმაცია • ინჟინერია</span>
+              <h3 class="film-card-title">რობოტები</h3>
+              <a class="btn film-watch-btn" href="https://ge.movie/movie/2967/robots-qartulad-2005" target="_blank"
+                rel="noopener noreferrer">
+                ფილმის ნახვა
+                <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M6.5 4.8L15.2 10L6.5 15.2V4.8Z" fill="currentColor" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 5. მიტჩელები მანქანების წინააღმდეგ -->
+          <article class="film-card film-card--mitchells reveal">
+            <div class="film-poster">
+              <span class="film-year-badge">2021</span>
+              <img src="images/movies/mitchells.jpg" alt="მიტჩელები მანქანების წინააღმდეგ — პოსტერი" loading="lazy"
+                decoding="async">
+            </div>
+            <div class="film-card-body">
+              <span class="film-tag">ანიმაცია • სათავგადასავლო</span>
+              <h3 class="film-card-title">მიტჩელები მანქანების წინააღმდეგ</h3>
+              <a class="btn film-watch-btn"
+                href="https://ge.movie/movie/9096/the-mitchells-vs-the-machines-qartulad-2021" target="_blank"
+                rel="noopener noreferrer">
+                ფილმის ნახვა
+                <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M6.5 4.8L15.2 10L6.5 15.2V4.8Z" fill="currentColor" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================== საერთო ფუტერი ======================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand brand--light" href="index.html">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span class="brand-name">RoboLab <span class="brand-code">N9</span></span>
+          </a>
+          <p class="footer-tagline">საგანმანათლებლო რობოტიკისა და ინჟინერიის კლუბი საქართველოში.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="ქვედა ნავიგაცია">
+          <a href="index.html">მთავარი</a>
+          <a href="activities.html">აქტივობები</a>
+          <a href="games.html">თამაშები</a>
+          <a href="films.html">ფილმები</a>
+          <a href="about.html">ჩვენ შესახებ</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> RoboLab N9. ყველა უფლება დაცულია.</p>
+        <p class="footer-note">საქართველო</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+</body>
+
+</html>
