@@ -25,6 +25,7 @@
     'კინოთეკა': 'Cinema',
     'რეკომენდებული ფილმები რობოტიკასა და ტექნოლოგიებზე': 'Recommended Films on Robotics & Technology',
     'შეარჩიე სასურველი ფილმი და იმოგზაურე რობოტების, კოსმოსისა და გამოგონებების სამყაროში.': 'Pick a movie and explore the world of robots, space, and inventions.',
+    'შეარჩიე საინტერესო ფილმი და იმოგზაურე რობოტების, კოსმოსისა და გამოგონებების სამყაროში.': 'Pick an interesting movie and explore the world of robots, space, and inventions.',
     'ფილმის ნახვა': 'Watch Film',
     'ასტრო ბიჭუნა': 'Astro Kid',
     'დიდი გმირი 6': 'Big Hero 6',
