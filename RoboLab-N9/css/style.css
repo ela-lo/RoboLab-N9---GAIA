@@ -752,6 +752,219 @@ code {
 }
 
 /* --------------------------------------------------------------------------
+   5.0 ოთხი საინფორმაციო ბლოკი და კლუბის ინფორმაცია (about.html)
+   -------------------------------------------------------------------------- */
+.about-intro-hero .about-intro-title {
+  max-width: 28ch;
+  font-size: clamp(1.55rem, 3vw, 2.35rem);
+  line-height: 1.32;
+}
+
+.about-info-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(2rem, 4.5vw, 3.75rem);
+  align-items: center;
+}
+
+.club-info-panel {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: clamp(1.6rem, 3vw, 2.4rem);
+  box-shadow: var(--shadow-card);
+}
+
+.club-info-heading {
+  margin-bottom: 1.5rem;
+}
+
+.club-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.club-info-row {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.9fr) minmax(0, 1.4fr);
+  gap: 0.6rem 1.25rem;
+  align-items: baseline;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.club-info-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.club-info-row--schedule {
+  align-items: start;
+}
+
+.club-info-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.club-info-value {
+  font-size: 0.98rem;
+  font-weight: 400;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.club-schedule-groups {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.club-schedule-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.62rem 0.95rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-yellow);
+  border-radius: 8px;
+}
+
+.club-schedule-name {
+  font-weight: 600;
+  color: var(--color-navy);
+  font-size: 0.94rem;
+}
+
+.club-schedule-time {
+  font-family: var(--font-latin);
+  font-weight: 700;
+  color: var(--color-green);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.club-info-phone {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-latin);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  border-bottom: 2px solid var(--color-yellow);
+  padding-bottom: 0.1rem;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.club-info-phone:hover {
+  color: var(--color-green);
+  border-bottom-color: var(--color-green);
+}
+
+.about-photo-frame {
+  margin: 0;
+  max-width: 420px;
+  width: 100%;
+  justify-self: center;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  background-color: var(--color-bg);
+}
+
+.about-photo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home-info-section {
+  padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.home-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.15rem, 2.2vw, 1.65rem);
+}
+
+.home-info-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.45rem, 2.6vw, 2rem);
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: 10px;
+  transition:
+    transform 270ms var(--ease),
+    border-color 270ms var(--ease),
+    box-shadow 270ms var(--ease);
+}
+
+.home-info-card--accent {
+  border-color: rgba(242, 194, 0, 0.72);
+  background-color: #fffdf5;
+}
+
+.home-info-card--neutral {
+  border-color: #cfd8e0;
+  background-color: var(--color-surface);
+}
+
+.home-info-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(15, 30, 46, 0.08);
+}
+
+.home-info-card--accent:hover {
+  border-color: #e0b000;
+}
+
+.home-info-card--neutral:hover {
+  border-color: #8fa1b3;
+}
+
+.home-info-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.15rem, 1.8vw, 1.32rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-navy);
+  margin-bottom: 0.7rem;
+  transition: color 270ms var(--ease);
+}
+
+.home-info-card:hover .home-info-title {
+  color: var(--color-green);
+}
+
+.home-info-text {
+  font-family: var(--font-sans);
+  font-size: 0.97rem;
+  font-weight: 400;
+  line-height: 1.72;
+  color: var(--color-text-muted);
+}
+
+.info-highlight-num {
+  display: inline;
+  font-size: 1.38em;
+  font-weight: 800;
+  line-height: 1;
+  color: #d4a200;
+  padding-inline: 0.08em;
+}
+
+/* --------------------------------------------------------------------------
    5.1 კლუბის აქტივობები სექცია (index.html)
    -------------------------------------------------------------------------- */
 .club-activities-section {
@@ -968,7 +1181,7 @@ code {
   padding: 2rem 2rem 0.5rem 0;
 }
 
-.pillar-item + .pillar-item {
+.pillar-item+.pillar-item {
   padding-left: 2rem;
   border-left: 1px solid var(--color-border);
 }
@@ -1592,6 +1805,7 @@ code {
     opacity: 0;
     transform: translateY(12px) scale(0.98);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -1894,7 +2108,7 @@ code {
   padding: 1.85rem 1.6rem;
 }
 
-.stage-item + .stage-item {
+.stage-item+.stage-item {
   border-left: 1px solid var(--color-border);
 }
 
@@ -2539,10 +2753,23 @@ code {
 }
 
 @keyframes maze-shake {
-  0%, 100% { transform: translate(var(--tx, 0%), var(--ty, 0%)); }
-  25% { transform: translate(calc(var(--tx, 0%) - 6%), var(--ty, 0%)); }
-  50% { transform: translate(calc(var(--tx, 0%) + 6%), var(--ty, 0%)); }
-  75% { transform: translate(calc(var(--tx, 0%) - 4%), var(--ty, 0%)); }
+
+  0%,
+  100% {
+    transform: translate(var(--tx, 0%), var(--ty, 0%));
+  }
+
+  25% {
+    transform: translate(calc(var(--tx, 0%) - 6%), var(--ty, 0%));
+  }
+
+  50% {
+    transform: translate(calc(var(--tx, 0%) + 6%), var(--ty, 0%));
+  }
+
+  75% {
+    transform: translate(calc(var(--tx, 0%) - 4%), var(--ty, 0%));
+  }
 }
 
 .maze-controls-title {
@@ -2887,9 +3114,17 @@ code {
 }
 
 @keyframes algo-pop {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.025); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.025);
+  }
+
+  100% {
+    transform: scale(1);
+  }
 }
 
 .algo-drag-handle {
@@ -3091,7 +3326,8 @@ code {
   }
 
   .about-grid,
-  .contact-layout {
+  .contact-layout,
+  .about-info-layout {
     grid-template-columns: 1fr;
     gap: 2.5rem;
   }
@@ -3204,7 +3440,7 @@ code {
     padding-bottom: 0;
   }
 
-  .pillar-item + .pillar-item {
+  .pillar-item+.pillar-item {
     padding-left: 0;
     border-left: 0;
   }
@@ -3249,7 +3485,9 @@ code {
   .stages-grid,
   .games-grid,
   .club-activities-grid,
-  .activity-photos-grid {
+  .activity-photos-grid,
+  .home-info-grid,
+  .club-info-row {
     grid-template-columns: 1fr;
   }
 
@@ -3257,7 +3495,7 @@ code {
     width: 100%;
   }
 
-  .stage-item + .stage-item {
+  .stage-item+.stage-item {
     border-left: 0;
     border-top: 1px solid var(--color-border);
   }
