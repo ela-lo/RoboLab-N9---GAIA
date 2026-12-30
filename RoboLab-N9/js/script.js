@@ -76,9 +76,10 @@ function initHeaderAndMenu() {
 
   const setMenuOpen = (isOpen) => {
     toggle.setAttribute('aria-expanded', String(isOpen));
+    const labelKa = isOpen ? 'ნავიგაციის დახურვა' : 'ნავიგაციის გახსნა';
     toggle.setAttribute(
       'aria-label',
-      isOpen ? 'ნავიგაციის დახურვა' : 'ნავიგაციის გახსნა'
+      window.RoboLabI18n ? window.RoboLabI18n.t(labelKa) : labelKa
     );
     nav.classList.toggle('is-open', isOpen);
   };
@@ -377,9 +378,9 @@ function initCopyButtons() {
       }
 
       if (copied) {
-        showToast('ტექსტი დაკოპირდა');
+        showToast(window.RoboLabI18n ? window.RoboLabI18n.t('ტექსტი დაკოპირდა') : 'ტექსტი დაკოპირდა');
       } else {
-        showToast('კოპირება ვერ მოხერხდა');
+        showToast(window.RoboLabI18n ? window.RoboLabI18n.t('კოპირება ვერ მოხერხდა') : 'კოპირება ვერ მოხერხდა');
       }
     });
   });

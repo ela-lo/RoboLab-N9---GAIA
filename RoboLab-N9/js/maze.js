@@ -137,6 +137,10 @@ function initRobotMazeGame() {
   let completedLevels = new Set();
   let robotPos = { r: 0, c: 0 };
 
+  function t(ka) {
+    return window.RoboLabI18n ? window.RoboLabI18n.t(ka) : ka;
+  }
+
   function isObstacle(level, r, c) {
     return level.obstacles.some(([or, oc]) => or === r && oc === c);
   }
@@ -152,7 +156,7 @@ function initRobotMazeGame() {
       if (idx === currentLevelIdx) btn.classList.add('is-active');
       if (completedLevels.has(lvl.id)) btn.classList.add('is-done');
       btn.textContent = String(lvl.id);
-      btn.setAttribute('aria-label', `ტური ${lvl.id}`);
+      btn.setAttribute('aria-label', t(`ტური ${lvl.id}`));
       btn.disabled = isRunning;
       btn.addEventListener('click', () => {
         if (isRunning) return;
@@ -173,9 +177,9 @@ function initRobotMazeGame() {
     robotEl.style.setProperty('--maze-rows', String(level.rows));
     robotEl.style.setProperty('--maze-cols', String(level.cols));
 
-    if (levelBadgeEl) levelBadgeEl.textContent = `ტური ${level.id} / ${LEVELS.length}`;
-    if (levelNameEl) levelNameEl.textContent = level.title;
-    if (levelDescEl) levelDescEl.textContent = level.description;
+    if (levelBadgeEl) levelBadgeEl.textContent = t(`ტური ${level.id} / ${LEVELS.length}`);
+    if (levelNameEl) levelNameEl.textContent = t(level.title);
+    if (levelDescEl) levelDescEl.textContent = t(level.description);
 
     renderGrid(level);
     updateRobotTransform(robotPos.r, robotPos.c);
@@ -244,13 +248,13 @@ function initRobotMazeGame() {
     sequenceBoxEl.innerHTML = '';
 
     if (sequenceCountEl) {
-      sequenceCountEl.textContent = `ბრძანებები: ${commands.length}`;
+      sequenceCountEl.textContent = t(`ბრძანებები: ${commands.length}`);
     }
 
     if (!commands.length) {
       const empty = document.createElement('p');
       empty.className = 'maze-sequence-empty';
-      empty.textContent = 'დააჭირე მიმართულების ღილაკებს ბრძანებების დასამატებლად.';
+      empty.textContent = t('დააჭირე მიმართულების ღილაკებს ბრძანებების დასამატებლად.');
       sequenceBoxEl.appendChild(empty);
       return;
     }
@@ -262,8 +266,8 @@ function initRobotMazeGame() {
       if (idx === activeIdx) chip.classList.add('is-running');
       else if (idx < completedCount) chip.classList.add('is-done');
       chip.disabled = isRunning;
-      chip.title = 'დააჭირე წასაშლელად';
-      chip.textContent = `${idx + 1}. ${COMMAND_META[cmd].label}`;
+      chip.title = t('დააჭირე წასაშლელად');
+      chip.textContent = `${idx + 1}. ${t(COMMAND_META[cmd].label)}`;
       chip.addEventListener('click', () => {
         if (isRunning) return;
         commands.splice(idx, 1);
@@ -297,9 +301,9 @@ function initRobotMazeGame() {
     feedbackEl.hidden = false;
     feedbackEl.className = 'maze-feedback maze-feedback--error';
     feedbackEl.innerHTML = `
-      <p>${message}</p>
+      <p>${t(message)}</p>
       <div class="maze-feedback-actions">
-        <button class="maze-secondary-btn" type="button" id="maze-retry-btn">ხელახლა ცდა</button>
+        <button class="maze-secondary-btn" type="button" id="maze-retry-btn">${t('ხელახლა ცდა')}</button>
       </div>
     `;
     const retryBtn = document.getElementById('maze-retry-btn');
@@ -322,10 +326,10 @@ function initRobotMazeGame() {
 
     if (isLastLevel) {
       feedbackEl.innerHTML = `
-        <p>🎉 ყოჩაღ! შენ წარმატებით გაიარე ხუთივე ტური და გახდი ლაბირინთის ოსტატი!</p>
+        <p>${t('🎉 ყოჩაღ! შენ წარმატებით გაიარე ხუთივე ტური და გახდი ლაბირინთის ოსტატი!')}</p>
         <div class="maze-feedback-actions">
-          <button class="btn game-start-btn" type="button" id="maze-restart-all-btn">თავიდან თამაში</button>
-          <a class="maze-secondary-btn" href="games.html">თამაშების გვერდზე დაბრუნება</a>
+          <button class="btn game-start-btn" type="button" id="maze-restart-all-btn">${t('თავიდან თამაში')}</button>
+          <a class="maze-secondary-btn" href="games.html">${t('თამაშების გვერდზე დაბრუნება')}</a>
         </div>
       `;
       const restartAllBtn = document.getElementById('maze-restart-all-btn');
@@ -334,9 +338,9 @@ function initRobotMazeGame() {
       }
     } else {
       feedbackEl.innerHTML = `
-        <p>🌟 შესანიშნავია! რობოტმა წარმატებით მიაღწია ვარსკვლავს!</p>
+        <p>${t('🌟 შესანიშნავია! რობოტმა წარმატებით მიაღწია ვარსკვლავს!')}</p>
         <div class="maze-feedback-actions">
-          <button class="btn game-start-btn" type="button" id="maze-next-level-btn">შემდეგი ტური</button>
+          <button class="btn game-start-btn" type="button" id="maze-next-level-btn">${t('შემდეგი ტური')}</button>
         </div>
       `;
       const nextBtn = document.getElementById('maze-next-level-btn');
@@ -446,6 +450,16 @@ function initRobotMazeGame() {
       loadLevel(currentLevelIdx);
     });
   }
+
+  window.addEventListener('robolab:langchange', () => {
+    if (isRunning) return;
+    const level = LEVELS[currentLevelIdx];
+    if (levelBadgeEl) levelBadgeEl.textContent = t(`ტური ${level.id} / ${LEVELS.length}`);
+    if (levelNameEl) levelNameEl.textContent = t(level.title);
+    if (levelDescEl) levelDescEl.textContent = t(level.description);
+    renderLevelPills();
+    renderSequence();
+  });
 
   loadLevel(0);
 }

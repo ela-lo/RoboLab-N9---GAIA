@@ -145,6 +145,10 @@ function initAlgorithmGame() {
   let isLevelSolved = false;
   let dragSrcIdx = null;
 
+  function t(ka) {
+    return window.RoboLabI18n ? window.RoboLabI18n.t(ka) : ka;
+  }
+
   function loadProgress() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -202,10 +206,10 @@ function initAlgorithmGame() {
     const pct = Math.round((doneCount / total) * 100);
 
     if (levelBadgeEl) {
-      levelBadgeEl.textContent = `ტური ${LEVELS[currentLevelIdx].id} / ${total}`;
+      levelBadgeEl.textContent = t(`ტური ${LEVELS[currentLevelIdx].id} / ${total}`);
     }
     if (progressCountEl) {
-      progressCountEl.textContent = `დასრულებული ტურები: ${doneCount} / ${total}`;
+      progressCountEl.textContent = t(`დასრულებული ტურები: ${doneCount} / ${total}`);
     }
     if (progressBarEl) {
       progressBarEl.style.width = `${pct}%`;
@@ -223,7 +227,7 @@ function initAlgorithmGame() {
       if (idx === currentLevelIdx) btn.classList.add('is-active');
       if (completedLevels.has(lvl.id)) btn.classList.add('is-done');
       btn.textContent = String(lvl.id);
-      btn.setAttribute('aria-label', `ტური ${lvl.id}`);
+      btn.setAttribute('aria-label', t(`ტური ${lvl.id}`));
       btn.addEventListener('click', () => loadLevel(idx));
       levelPillsEl.appendChild(btn);
     });
@@ -237,8 +241,8 @@ function initAlgorithmGame() {
     saveProgress();
 
     if (taskIconEl) taskIconEl.textContent = level.icon;
-    if (taskTitleEl) taskTitleEl.textContent = level.title;
-    if (taskDescEl) taskDescEl.textContent = level.description;
+    if (taskTitleEl) taskTitleEl.textContent = t(level.title);
+    if (taskDescEl) taskDescEl.textContent = t(level.description);
 
     renderProgressHeader();
     renderLevelPills();
@@ -273,12 +277,12 @@ function initAlgorithmGame() {
         <span class="algo-drag-handle" aria-hidden="true">⋮⋮</span>
         <span class="algo-step-num">${idx + 1}</span>
         <span class="algo-step-icon" aria-hidden="true">${step.icon}</span>
-        <span class="algo-step-text">${step.text}</span>
+        <span class="algo-step-text">${t(step.text)}</span>
         <div class="algo-step-arrows">
-          <button class="algo-arrow-btn" type="button" data-move="up" aria-label="ზემოთ გადატანა" ${
+          <button class="algo-arrow-btn" type="button" data-move="up" aria-label="${t('ზემოთ გადატანა')}" ${
             idx === 0 || isLevelSolved ? 'disabled' : ''
           }>↑</button>
-          <button class="algo-arrow-btn" type="button" data-move="down" aria-label="ქვემოთ გადატანა" ${
+          <button class="algo-arrow-btn" type="button" data-move="down" aria-label="${t('ქვემოთ გადატანა')}" ${
             idx === currentOrder.length - 1 || isLevelSolved ? 'disabled' : ''
           }>↓</button>
         </div>
@@ -378,10 +382,10 @@ function initAlgorithmGame() {
 
       if (isLast && completedLevels.size === LEVELS.length) {
         feedbackEl.innerHTML = `
-          <p>🎉 გილოცავ! შენ წარმატებით დაალაგე რვავე ალგორითმი და დაამარცხე ყველა ტური!</p>
+          <p>${t('🎉 გილოცავ! შენ წარმატებით დაალაგე რვავე ალგორითმი და დაამარცხე ყველა ტური!')}</p>
           <div class="maze-feedback-actions">
-            <button class="btn game-start-btn" type="button" id="algo-replay-all-btn">ყველა ტურის თავიდან გავლა</button>
-            <a class="maze-secondary-btn" href="games.html">თამაშების გვერდზე დაბრუნება</a>
+            <button class="btn game-start-btn" type="button" id="algo-replay-all-btn">${t('ყველა ტურის თავიდან გავლა')}</button>
+            <a class="maze-secondary-btn" href="games.html">${t('თამაშების გვერდზე დაბრუნება')}</a>
           </div>
         `;
         const replayAllBtn = document.getElementById('algo-replay-all-btn');
@@ -394,9 +398,9 @@ function initAlgorithmGame() {
       } else {
         const nextIdx = (currentLevelIdx + 1) % LEVELS.length;
         feedbackEl.innerHTML = `
-          <p>🌟 ყოჩაღ! ალგორითმი სრულიად სწორია! ნაბიჯები იდეალურად დაალაგე.</p>
+          <p>${t('🌟 ყოჩაღ! ალგორითმი სრულიად სწორია! ნაბიჯები იდეალურად დაალაგე.')}</p>
           <div class="maze-feedback-actions">
-            <button class="btn game-start-btn" type="button" id="algo-next-btn">შემდეგი ტური</button>
+            <button class="btn game-start-btn" type="button" id="algo-next-btn">${t('შემდეგი ტური')}</button>
           </div>
         `;
         const nextBtn = document.getElementById('algo-next-btn');
@@ -408,8 +412,8 @@ function initAlgorithmGame() {
       feedbackEl.hidden = false;
       feedbackEl.className = 'maze-feedback maze-feedback--error';
       feedbackEl.innerHTML = `
-        <p>🤔 თითქმის გამოგივიდა! სწორ ადგილზეა ${correctCount} ნაბიჯი ${level.steps.length}-დან.</p>
-        <p style="font-weight: 500;">მინიშნება: ${level.hint}</p>
+        <p>${t(`🤔 თითქმის გამოგივიდა! სწორ ადგილზეა ${correctCount} ნაბიჯი ${level.steps.length}-დან.`)}</p>
+        <p style="font-weight: 500;">${t(`მინიშნება: ${level.hint}`)}</p>
       `;
     }
   }
@@ -423,6 +427,15 @@ function initAlgorithmGame() {
       loadLevel(currentLevelIdx);
     });
   }
+
+  window.addEventListener('robolab:langchange', () => {
+    const level = LEVELS[currentLevelIdx];
+    if (taskTitleEl) taskTitleEl.textContent = t(level.title);
+    if (taskDescEl) taskDescEl.textContent = t(level.description);
+    renderProgressHeader();
+    renderLevelPills();
+    renderCards();
+  });
 
   loadProgress();
   loadLevel(currentLevelIdx);
